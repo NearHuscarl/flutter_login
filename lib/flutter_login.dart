@@ -1,8 +1,12 @@
 import 'dart:async';
 import 'dart:math';
 
+// Deprecated in Flutter 3.50; the replacement package needs a newer Flutter than we support.
+// ignore: deprecated_member_use
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
+// Deprecated in Flutter 3.50; the replacement package needs a newer Flutter than we support.
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/scheduler.dart' show timeDilation;

@@ -2,6 +2,8 @@ import 'dart:async';
 import 'dart:math';
 
 import 'package:flutter/gestures.dart';
+// Deprecated in Flutter 3.50; the replacement package needs a newer Flutter than we support.
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:flutter_login/flutter_login.dart';
