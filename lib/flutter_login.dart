@@ -585,12 +585,12 @@ class _FlutterLoginState extends State<FlutterLogin>
           duration: loadingDuration,
         )..addStatusListener((status) {
           if (status == AnimationStatus.forward) {
-            unawaited(_logoController.forward());
-            unawaited(_titleController.forward());
+            _logoController.forward();
+            _titleController.forward();
           }
           if (status == AnimationStatus.reverse) {
-            unawaited(_logoController.reverse());
-            unawaited(_titleController.reverse());
+            _logoController.reverse();
+            _titleController.reverse();
           }
         });
     _logoController = AnimationController(
@@ -605,7 +605,7 @@ class _FlutterLoginState extends State<FlutterLogin>
     unawaited(
       Future.delayed(const Duration(seconds: 1), () {
         if (mounted) {
-          unawaited(_loadingController.forward());
+          _loadingController.forward();
         }
       }),
     );
@@ -621,10 +621,10 @@ class _FlutterLoginState extends State<FlutterLogin>
 
   void _reverseHeaderAnimation() {
     if (widget.logoTag == null) {
-      unawaited(_logoController.reverse());
+      _logoController.reverse();
     }
     if (widget.titleTag == null) {
-      unawaited(_titleController.reverse());
+      _titleController.reverse();
     }
   }
 

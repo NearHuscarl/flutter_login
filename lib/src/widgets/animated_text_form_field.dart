@@ -306,7 +306,7 @@ class _AnimatedTextFormFieldState extends State<AnimatedTextFormField> {
 
   void handleAnimationStatus(AnimationStatus status) {
     if (status == AnimationStatus.completed) {
-      unawaited(widget.inertiaController?.reverse());
+      widget.inertiaController?.reverse();
     }
   }
 

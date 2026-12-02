@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:flutter/material.dart';
 
 /// Represents the animation state of a [HeroText] widget.
@@ -101,7 +99,7 @@ class __HeroTextContentState extends State<_HeroTextContent>
 
     if (widget.viewState == ViewState.enlarge ||
         widget.viewState == ViewState.shrink) {
-      unawaited(_controller.forward(from: 0));
+      _controller.forward(from: 0);
     }
   }
 

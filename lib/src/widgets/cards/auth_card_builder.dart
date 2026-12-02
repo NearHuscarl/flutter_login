@@ -192,7 +192,7 @@ class AuthCardState extends State<AuthCard> with TickerProviderStateMixin {
     widget.loadingController.addStatusListener((status) {
       if (status == AnimationStatus.completed) {
         _isLoadingFirstTime = false;
-        unawaited(_formLoadingController.forward());
+        _formLoadingController.forward();
       }
     });
 
@@ -280,12 +280,10 @@ class AuthCardState extends State<AuthCard> with TickerProviderStateMixin {
     Provider.of<Auth>(context, listen: false).currentCardIndex = newCardIndex;
 
     setState(() {
-      unawaited(
-        _pageController.animateToPage(
-          newCardIndex,
-          duration: const Duration(milliseconds: 500),
-          curve: Curves.ease,
-        ),
+      _pageController.animateToPage(
+        newCardIndex,
+        duration: const Duration(milliseconds: 500),
+        curve: Curves.ease,
       );
       _pageIndex = newCardIndex;
     });
@@ -305,7 +303,7 @@ class AuthCardState extends State<AuthCard> with TickerProviderStateMixin {
     if (widget.loadingController.isDismissed) {
       return widget.loadingController.forward().then((_) {
         if (!_isLoadingFirstTime) {
-          unawaited(_formLoadingController.forward());
+          _formLoadingController.forward();
         }
       });
     } else if (widget.loadingController.isCompleted) {
