@@ -173,9 +173,9 @@ class _LoginCardState extends State<_LoginCard> with TickerProviderStateMixin {
     final newAuthMode = auth.switchAuth();
 
     if (newAuthMode == AuthMode.signup) {
-      unawaited(_switchAuthController.forward());
+      _switchAuthController.forward();
     } else {
-      unawaited(_switchAuthController.reverse());
+      _switchAuthController.reverse();
     }
   }
 

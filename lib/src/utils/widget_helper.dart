@@ -1,6 +1,8 @@
 import 'dart:async';
 
 import 'package:another_flushbar/flushbar.dart';
+// Deprecated in Flutter 3.50; the replacement package needs a newer Flutter than we support.
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 
 /// Returns the size of the widget associated with the given [key].
