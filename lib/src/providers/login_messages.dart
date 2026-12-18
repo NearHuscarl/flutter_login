@@ -1,3 +1,5 @@
+// Deprecated in Flutter 3.50; the replacement package needs a newer Flutter than we support.
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 
 /// Provides all user-facing messages used in the login and signup flows.
