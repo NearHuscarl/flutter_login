@@ -4,3 +4,6 @@ linter:
   rules:
     public_member_api_docs: false
     lines_longer_than_80_chars: false
+    # See ../analysis_options.yaml: the material.dart imports carry ignores that
+    # are only needed on Flutter 3.50+.
+    unnecessary_ignore: false

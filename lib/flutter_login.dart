@@ -1,8 +1,12 @@
 import 'dart:async';
 import 'dart:math';
 
+// Deprecated in Flutter 3.50; the replacement package needs a newer Flutter than we support.
+// ignore: deprecated_member_use
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
+// Deprecated in Flutter 3.50; the replacement package needs a newer Flutter than we support.
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/scheduler.dart' show timeDilation;
@@ -589,17 +593,19 @@ class _FlutterLoginState extends State<FlutterLogin>
     super.initState();
 
     _loadingController =
-        AnimationController(vsync: this, duration: loadingDuration)
-          ..addStatusListener((status) {
-            if (status == AnimationStatus.forward) {
-              unawaited(_logoController.forward());
-              unawaited(_titleController.forward());
-            }
-            if (status == AnimationStatus.reverse) {
-              unawaited(_logoController.reverse());
-              unawaited(_titleController.reverse());
-            }
-          });
+        AnimationController(
+          vsync: this,
+          duration: loadingDuration,
+        )..addStatusListener((status) {
+          if (status == AnimationStatus.forward) {
+            _logoController.forward();
+            _titleController.forward();
+          }
+          if (status == AnimationStatus.reverse) {
+            _logoController.reverse();
+            _titleController.reverse();
+          }
+        });
     _logoController = AnimationController(
       vsync: this,
       duration: loadingDuration,
@@ -612,7 +618,7 @@ class _FlutterLoginState extends State<FlutterLogin>
     unawaited(
       Future.delayed(const Duration(seconds: 1), () {
         if (mounted) {
-          unawaited(_loadingController.forward());
+          _loadingController.forward();
         }
       }),
     );
@@ -627,11 +633,14 @@ class _FlutterLoginState extends State<FlutterLogin>
   }
 
   void _reverseHeaderAnimation() {
+    if (!mounted) {
+      return;
+    }
     if (widget.logoTag == null) {
-      unawaited(_logoController.reverse());
+      _logoController.reverse();
     }
     if (widget.titleTag == null) {
-      unawaited(_titleController.reverse());
+      _titleController.reverse();
     }
   }
 

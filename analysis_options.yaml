@@ -4,3 +4,9 @@ linter:
   rules:
     lines_longer_than_80_chars: false
     flutter_style_todos: false
+    # Flutter 3.50 deprecated package:flutter/material.dart and cupertino.dart.
+    # Their replacements (material_ui, cupertino_ui) need a newer Flutter than
+    # we support, and our Material-based dependencies have not migrated yet, so
+    # those imports carry `// ignore: deprecated_member_use`. On older SDKs
+    # nothing is deprecated, so the ignores would be flagged as unnecessary.
+    unnecessary_ignore: false

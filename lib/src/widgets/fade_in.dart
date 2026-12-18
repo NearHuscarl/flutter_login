@@ -1,5 +1,5 @@
-import 'dart:async';
-
+// Deprecated in Flutter 3.50; the replacement package needs a newer Flutter than we support.
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 
 /// Defines the direction from which a widget should fade and slide in.
@@ -86,7 +86,7 @@ class _FadeInState extends State<FadeIn> with SingleTickerProviderStateMixin {
     }
 
     _updateAnimations();
-    unawaited(_controller?.forward());
+    _controller?.forward();
   }
 
   void _updateAnimations() {
