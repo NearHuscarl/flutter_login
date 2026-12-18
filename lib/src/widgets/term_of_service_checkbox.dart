@@ -103,25 +103,28 @@ class CheckboxFormField extends FormField<bool> {
     bool super.initialValue = false,
   }) : super(
          builder: (state) {
-           return CheckboxListTile(
-             dense: true,
-             title: title,
-             value: state.value,
-             onChanged: (value) {
-               onChanged(value);
-               state.didChange(value);
-             },
-             subtitle: state.hasError
-                 ? Builder(
-                     builder: (context) => Text(
-                       state.errorText!,
-                       style: TextStyle(
-                         color: Theme.of(context).colorScheme.error,
+           return Material(
+             type: MaterialType.transparency,
+             child: CheckboxListTile(
+               dense: true,
+               title: title,
+               value: state.value,
+               onChanged: (value) {
+                 onChanged(value);
+                 state.didChange(value);
+               },
+               subtitle: state.hasError
+                   ? Builder(
+                       builder: (context) => Text(
+                         state.errorText!,
+                         style: TextStyle(
+                           color: Theme.of(context).colorScheme.error,
+                         ),
                        ),
-                     ),
-                   )
-                 : null,
-             controlAffinity: ListTileControlAffinity.leading,
+                     )
+                   : null,
+               controlAffinity: ListTileControlAffinity.leading,
+             ),
            );
          },
        );

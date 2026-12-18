@@ -1269,4 +1269,32 @@ void main() {
 
     expect(find.text('Copyright flutter_login'), findsOneWidget);
   });
+
+  testWidgets('Signup terms of service render without ListTile warning', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      widget(
+        FlutterLogin(
+          onSignup: (data) => null,
+          onLogin: (data) => null,
+          onRecoverPassword: (data) => null,
+          termsOfService: [
+            TermOfService(
+              id: 'terms',
+              mandatory: true,
+              text: 'I accept the terms of service',
+              linkUrl: 'https://example.com/terms',
+            ),
+          ],
+        ),
+      ),
+    );
+    await tester.pumpAndSettle(loadingAnimationDuration);
+
+    clickSwitchAuthButton();
+    await tester.pumpAndSettle();
+
+    expect(find.byType(CheckboxListTile), findsOneWidget);
+  });
 }
