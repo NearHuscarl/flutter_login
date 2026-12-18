@@ -1,3 +1,11 @@
+## 7.1.0
+Features:
+- Added `showTermsInLogin` to also show the terms of service in login mode (thanks @welkang !)
+
+Bugs fixed:
+- Fixed null-check error when the header animation reverses after the widget is unmounted (thanks @vargab95 !)
+- Fixed analyzer failures on Flutter 3.47 and 3.50 (thanks @rgrayson-altroninc !)
+
 ## 7.0.0
 Breaking Changes:
 - Updated the minimum SDK requirements to Dart 3.9 and Flutter 3.27 to support font_awesome_flutter v11.
